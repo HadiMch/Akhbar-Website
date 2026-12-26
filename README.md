@@ -1,3 +1,5 @@
+[![PHP syntax checks](https://github.com/HadiMch/Akhbar-Website/actions/workflows/php-lint.yml/badge.svg?branch=main)](https://github.com/HadiMch/Akhbar-Website/actions/workflows/php-lint.yml)
+
 # Akhbar — News Portal
 
 A PHP and MySQL academic news-portal project with reader-facing pages, account registration and
