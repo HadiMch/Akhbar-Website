@@ -1,44 +1,52 @@
 # Akhbar — News Portal
 
-A PHP-based news portal project featuring a reader-facing website and an administration area for managing news content.
-
-## Overview
-
-Akhbar is designed to organize news articles into categories and provide administrators with tools to maintain the site's content.
+A PHP and MySQL academic news-portal project with reader-facing pages, account registration and
+sign-in, and an administration area for managing articles and site content.
 
 ## Features
 
 - User registration and sign-in
-- Browse news by category
-- Read individual articles with images
-- Administration area for managing articles, categories, users and media
-- Responsive page styling
+- Browse news by category and read individual articles
+- Administration pages for news content and site management
+- Password hashing with PHP `password_hash()` / `password_verify()`
+- Prepared SQL statements for account registration and sign-in
+- Validated PNG/JPEG avatar uploads with generated filenames
 
 ## Technology
 
-- PHP
-- HTML
-- CSS
-- JavaScript
-- SQL
-
-## Project Structure
-
-The repository contains the application source, page templates, styling, scripts, configuration and image assets.
+- PHP 8+
+- MySQL / MariaDB
+- HTML, CSS and JavaScript
 
 ## Run Locally
 
-1. Install a local PHP environment such as XAMPP.
-2. Place the project in the web server's document root.
-3. Configure the database using the project's database scripts and local configuration.
-4. Start Apache and the database service.
-5. Open the project through your local server.
+1. Install PHP 8+, MySQL or MariaDB, and a local web server such as XAMPP.
+2. Create the `akhbar` database and the application tables expected by the PHP pages.
+3. Configure the application using environment variables:
+   - `AKHBAR_ROOT_URL` (defaults to `http://localhost/akhbar/`)
+   - `AKHBAR_DB_HOST` (defaults to `localhost`)
+   - `AKHBAR_DB_USER` (defaults to `root`)
+   - `AKHBAR_DB_PASSWORD` (defaults to an empty local-development password)
+   - `AKHBAR_DB_NAME` (defaults to `akhbar`)
+4. Place the repository in the web server document root and open the configured root URL.
+5. Ensure the PHP process can create and write to `src/phpp/images/` for uploaded avatars.
 
-> Database credentials and local environment settings should be configured privately. Do not commit production credentials.
+## Security and Limitations
 
-## Project Status
+This is an academic project, not a production-ready publishing platform. Account registration and
+sign-in use parameterized SQL queries and password hashing. Avatar uploads are restricted by
+detected MIME type and size and receive random filenames. Configure a least-privilege database
+account, HTTPS, upload-serving restrictions, CSRF protection, and authorization checks before
+hosting it for public use. The local database defaults are for development only.
 
-Academic / portfolio project. Setup details and feature availability may depend on the local database configuration.
+## Project Structure
+
+- `src/config/` — database and environment configuration
+- `src/html/` — reader-facing pages
+- `src/phpp/` — server-side handlers
+- `src/css/` — stylesheets
+- `src/js/` — client-side scripts
+- `assets/` — image assets
 
 ## Author
 
