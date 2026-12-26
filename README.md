@@ -1,5 +1,7 @@
 [![PHP syntax checks](https://github.com/HadiMch/Akhbar-Website/actions/workflows/php-lint.yml/badge.svg?branch=main)](https://github.com/HadiMch/Akhbar-Website/actions/workflows/php-lint.yml)
 
+# [![PHP syntax checks](https://github.com/HadiMch/Akhbar-Website/actions/workflows/php-lint.yml/badge.svg?branch=main)](https://github.com/HadiMch/Akhbar-Website/actions/workflows/php-lint.yml)
+
 # Akhbar — News Portal
 
 A PHP and MySQL academic news-portal project with reader-facing pages, account registration and
@@ -30,7 +32,7 @@ sign-in, and an administration area for managing articles and site content.
    - `AKHBAR_DB_USER` (defaults to `root`)
    - `AKHBAR_DB_PASSWORD` (defaults to an empty local-development password)
    - `AKHBAR_DB_NAME` (defaults to `akhbar`)
-4. Place the repository in the web server document root and open the configured root URL.
+4. Place the repository in the web server document root and open `http://localhost/akhbar/src/phpp/index.php` (or set `AKHBAR_ROOT_URL` to the corresponding PHP entry directory).
 5. Ensure the PHP process can create and write to `src/phpp/images/` for uploaded avatars.
 
 ## Security and Limitations
@@ -39,9 +41,7 @@ This is an academic project, not a production-ready publishing platform. Account
 sign-in use parameterized SQL queries and password hashing. Avatar uploads are restricted by
 detected MIME type and size and receive random filenames. Configure a least-privilege database
 account, HTTPS, upload-serving restrictions, CSRF protection, and authorization checks before
-hosting it for public use. The content search, category, and article pages still require a
-separate prepared-query and output-escaping review; the current PHP CI verifies syntax only and
-does not prove runtime behavior or security. The local database defaults are for development only.
+hosting it for public use. Public search, category, and article queries now use prepared statements and escape rendered database values. Authentication feedback is escaped, and shared PHP page partials are present. The project still needs a reviewed database schema, end-to-end runtime tests, CSRF protection, complete authorization checks, and a review of the legacy static HTML/admin pages before any hosted use. The current PHP CI verifies syntax only and does not prove runtime behavior or security. The local database defaults are for development only.
 
 ## Project Structure
 
