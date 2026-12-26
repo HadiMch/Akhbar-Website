@@ -1,5 +1,5 @@
 <?php 
-include './partials/header.php';
+require_once __DIR__ . '/partials/header.php';
 ?>
 
     <section class="empty-page">
@@ -9,5 +9,5 @@ include './partials/header.php';
 
 
 <?php 
-include './partials/footer.php'
+require __DIR__ . '/partials/footer.php';
 ?>
