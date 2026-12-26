@@ -1,5 +1,5 @@
 <?php 
-require './config/database.php';
+require_once __DIR__ . '/../config/database.php';
 $username_email = $_SESSION['signin-data']['username_email'] ?? null;
 unset($_SESSION['signin-data']);
 ?>
