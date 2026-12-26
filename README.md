@@ -39,7 +39,9 @@ This is an academic project, not a production-ready publishing platform. Account
 sign-in use parameterized SQL queries and password hashing. Avatar uploads are restricted by
 detected MIME type and size and receive random filenames. Configure a least-privilege database
 account, HTTPS, upload-serving restrictions, CSRF protection, and authorization checks before
-hosting it for public use. The local database defaults are for development only.
+hosting it for public use. The content search, category, and article pages still require a
+separate prepared-query and output-escaping review; the current PHP CI verifies syntax only and
+does not prove runtime behavior or security. The local database defaults are for development only.
 
 ## Project Structure
 
