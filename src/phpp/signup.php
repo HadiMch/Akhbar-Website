@@ -30,7 +30,7 @@ unset($_SESSION['signup-data']);
         <h2 style="text-align: center;">Sign Up</h2>
         <?php if(isset($_SESSION['signup-error'])) : ?>
   <div class="alert-message error">
-    <?= $_SESSION['signup-error'] ;
+    <?= htmlspecialchars((string) $_SESSION['signup-error'], ENT_QUOTES, 'UTF-8') ;
         unset($_SESSION['signup-error']);
      ?>
   </p></div>
