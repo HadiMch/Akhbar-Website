@@ -1,49 +1,48 @@
 <?php
-require_once __DIR__ . '/partials/header.php';
+include 'partials/header.php';
 
-$id = filter_var($_GET['id'] ?? null, FILTER_VALIDATE_INT);
-if ($id === false || $id === null || $id < 1) {
-    header('Location: ' . ROOT_URL . 'blog.php');
-    exit();
+//fetch post from database if id is set
+if(isset($_GET['id'])){
+    $id = filter_var($_GET['id'] , FILTER_SANITIZE_NUMBER_INT);
+    $query = "SELECT * FROM posts WHERE posts_id=$id";
+    $result = mysqli_query($connection , $query);
+    $post = mysqli_fetch_assoc($result);
+} else{
+    header('location: ' . ROOT_URL . 'blog.php');
+    die();
 }
 
-$stmt = $connection->prepare(
-    'SELECT posts.*, users.users_firstname, users.users_lastname, users.users_avatar
-     FROM posts
-     LEFT JOIN users ON users.users_id = posts.author_id
-     WHERE posts.posts_id = ?
-     LIMIT 1'
-);
-$stmt->bind_param('i', $id);
-$stmt->execute();
-$post = $stmt->get_result()->fetch_assoc();
-$stmt->close();
-
-if (!$post) {
-    header('Location: ' . ROOT_URL . 'blog.php');
-    exit();
-}
-
-$escape = static function ($value) {
-    return htmlspecialchars((string) ($value ?? ''), ENT_QUOTES, 'UTF-8');
-};
 ?>
+<!-- End of Nav-->
+
+
 <section class="singlepost">
     <div class="container singlepost-container">
-        <h2><?= $escape($post['posts_title']) ?></h2>
+        <h2><?= $post['posts_title'] ?></h2>
         <div class="post-author">
+        <?php 
+                $author_id = $post['author_id'];
+                $author_query = "SELECT * FROM users WHERE users_id=$author_id";
+                $author_result = mysqli_query($connection , $author_query);
+                $author = mysqli_fetch_assoc($author_result);
+
+                ?>
             <div class="post-author-avatar">
-                <img src="./images/<?= $escape($post['users_avatar']) ?>" alt="">
+                <img src="./images/<?= $author['users_avatar'] ?>">
             </div>
             <div class="post-author-info">
-                <h5>By: <?= $escape($post['users_firstname'] . ' ' . $post['users_lastname']) ?></h5>
-                <small><?= $escape(date('M d, Y - H:i', strtotime($post['posts_datetime']))) ?></small>
+                <h5>By: <?= $author['users_firstname'] . " " . $author['users_lastname'] ?></h5>
+                <small><?= date("M d, Y - H:i" , strtotime($post['posts_datetime'])) ?></small>
             </div>
         </div>
         <div class="singlepost-thumbnail">
-            <img src="images/<?= $escape($post['posts_thumbnail']) ?>" alt="">
+            <img src="images/<?= $post['posts_thumbnail'] ?>">
         </div>
-        <p><?= nl2br($escape($post['posts_body'])) ?></p>
+      <p><?= $post['posts_body'] ?></p>
     </div>
-</section>
-<?php include __DIR__ . '/partials/footer.php'; ?>
+  </section>
+
+
+<?php 
+include './partials/footer.php';
+?>
