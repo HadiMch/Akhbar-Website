@@ -1,5 +1,5 @@
 <?php 
-require './config/constants.php';
+require_once __DIR__ . '/../config/constants.php';
 
 //get back form data if there was a registration error
 $firstname = $_SESSION['signup-data']['firstname'] ?? null;
