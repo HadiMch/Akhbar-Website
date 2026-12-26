@@ -1,50 +1,45 @@
-# 📰 Akhbar Website Project
+# Akhbar — News Portal
 
-A dynamic and responsive news portal built using **PHP**, **HTML**, **CSS**, and **JavaScript**. This web application allows users to read news across categories, while admins can manage posts, users, and media content through a dedicated dashboard.
+A PHP-based news portal project featuring a reader-facing website and an administration area for managing news content.
 
----
+## Overview
 
-## 🌐 Live Demo
-> _(Add a link here if it's deployed online)_
+Akhbar is designed to organize news articles into categories and provide administrators with tools to maintain the site's content.
 
----
+## Features
 
-## 🧰 Technologies Used
+- User registration and sign-in
+- Browse news by category
+- Read individual articles with images
+- Administration area for managing articles, categories, users and media
+- Responsive page styling
 
-- **PHP** – Server-side logic and backend management
-- **HTML** – Structure and content of the website
-- **CSS** – Styling and layout design
-- **JavaScript** – Interactivity and client-side behavior
+## Technology
 
----
+- PHP
+- HTML
+- CSS
+- JavaScript
+- SQL
 
-## 🚀 Key Features
+## Project Structure
 
-### 👥 Users
-- Sign Up and Sign In with session management
-- Browse news by category (e.g., Politics, Tech, Sports, Entertainment)
-- View individual news articles with images
-- Comment or interact (if enabled)
-- Mobile-friendly and responsive layout
+The repository contains the application source, page templates, styling, scripts, configuration and image assets.
 
-### 🛠️ Admin Dashboard
-- Login-protected admin panel
-- Create, Edit, and Delete news articles
-- Upload and manage featured images
-- Manage categories and tags
-- View and manage registered users
-- Dashboard statistics and content overview
+## Run Locally
 
----
+1. Install a local PHP environment such as XAMPP.
+2. Place the project in the web server's document root.
+3. Configure the database using the project's database scripts and local configuration.
+4. Start Apache and the database service.
+5. Open the project through your local server.
 
-## 📁 Folder Structure
+> Database credentials and local environment settings should be configured privately. Do not commit production credentials.
 
-src/
-├── css/ # Stylesheets (CSS)
-├── js/ # JavaScript files
-├── php/ # PHP logic and backend scripts
-|── config/ # DB and site config
-│ ├── admin/ # Admin panel scripts
-│ └── user/ # User-facing scripts
-├── images/ # Uploaded or static images
-├── index.php # Home page
+## Project Status
+
+Academic / portfolio project. Setup details and feature availability may depend on the local database configuration.
+
+## Author
+
+**Hadi Mcheimech** — [GitHub](https://github.com/HadiMch) · [LinkedIn](https://www.linkedin.com/in/hadi-mcheimech-a23791309)
