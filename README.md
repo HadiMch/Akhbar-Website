@@ -39,6 +39,10 @@ This is an academic project, not a production-ready publishing platform. Account
 sign-in use parameterized SQL queries and password hashing. Avatar uploads are restricted by
 detected MIME type and size and receive random filenames. Configure a least-privilege database account, HTTPS, upload-serving restrictions, CSRF protection, and authorization checks before hosting it for public use. Public search, category, and article queries now use prepared statements and escape rendered database values. Authentication feedback is escaped, and shared PHP page partials are present. The project still needs a reviewed database schema, end-to-end runtime tests, CSRF protection, complete authorization checks, and a review of the legacy static HTML/admin pages before any hosted use. The current PHP CI verifies syntax only and does not prove runtime behavior or security. The local database defaults are for development only.
 
+## Verification
+
+GitHub Actions runs PHP 8.3 syntax checks across the `src/` PHP files on pushes and pull requests. The latest recorded syntax-check run passed. CI does not execute the application against a live MySQL database or provide end-to-end browser testing.
+
 ## Project Structure
 
 - `src/config/` — database and environment configuration
