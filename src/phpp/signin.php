@@ -20,7 +20,7 @@ unset($_SESSION['signin-data']);
         <h2>Sign In</h2>
         
         <?php if(isset($_SESSION['signup-success'])) : ?>
-        <div class="alert-message success"><p><?= $_SESSION['signup-success']; unset($_SESSION['signup-success']); ?></p></div>
+        <div class="alert-message success"><p><?= htmlspecialchars((string) $_SESSION['signup-success'], ENT_QUOTES, 'UTF-8'); unset($_SESSION['signup-success']); ?></p></div>
         <?php elseif(isset($_SESSION['signin-error'])) : ?>
         <div class="alert-message error"><p><?= $_SESSION['signin-error']; unset($_SESSION['signin-error']); ?> </p></div>
         <?php endif  ?>  
