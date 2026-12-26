@@ -1,51 +1,48 @@
-<?php 
-require './config/database.php';
-if(isset($_POST['submit'])){
+<?php
+require_once __DIR__ . '/../config/database.php';
 
-$username_email = filter_var($_POST['username_email'] , FILTER_SANITIZE_FULL_SPECIAL_CHARS);
-$password = filter_var($_POST['password'] , FILTER_SANITIZE_FULL_SPECIAL_CHARS);
+if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !isset($_POST['submit'])) {
+    header('Location: ' . ROOT_URL . 'signin.php');
+    exit();
+}
 
-if(!$username_email){
-    $_SESSION['signin-error'] = "Username or Email is required";
-} elseif (!$password){
-    $_SESSION['password'] = "Password is required";
+$usernameEmail = trim($_POST['username_email'] ?? '');
+$password = $_POST['password'] ?? '';
+
+if ($usernameEmail === '') {
+    $_SESSION['signin-error'] = 'Username or email is required.';
+} elseif ($password === '') {
+    $_SESSION['signin-error'] = 'Password is required.';
 } else {
-    //fetch user from database
-    $fetch_user_query = "SELECT * FROM users WHERE users_username='$username_email' OR users_email='$username_email'";
-    $fetch_user_result = mysqli_query($connection , $fetch_user_query);
+    try {
+        $stmt = $connection->prepare(
+            'SELECT users_id, users_password, is_admin
+             FROM users
+             WHERE users_username = ? OR users_email = ?
+             LIMIT 2'
+        );
+        $stmt->bind_param('ss', $usernameEmail, $usernameEmail);
+        $stmt->execute();
+        $stmt->bind_result($userId, $storedPassword, $isAdmin);
 
-    if(mysqli_num_rows($fetch_user_result) == 1){
-        // convert the record into assoc array
-        $user_record = mysqli_fetch_assoc($fetch_user_result);
-        $db_password = $user_record['users_password'];
-        // compare form password with database password
-        if(password_verify($password , $db_password)){
-            // set session for access control
-            $_SESSION['user_id'] = $user_record['users_id'];
-            //set session if user is an admin
-            if($user_record['is_admin'] == 1 ){
-                $_SESSION['user_is_admin'] = true;
-            }
+        $found = $stmt->fetch();
+        $stmt->close();
 
-            //log user in
-            header('location: ' . ROOT_URL . 'admin/');
-        } else{
-            $_SESSION['signin-error'] = "Please check your password";
+        if ($found && password_verify($password, $storedPassword)) {
+            session_regenerate_id(true);
+            $_SESSION['user_id'] = $userId;
+            $_SESSION['user_is_admin'] = ((int) $isAdmin === 1);
+            header('Location: ' . ROOT_URL . (((int) $isAdmin === 1) ? 'admin/' : ''));
+            exit();
         }
-    } else{
-        $_SESSION['signin-error'] = "User not found";
+
+        $_SESSION['signin-error'] = 'Please check your username/email and password.';
+    } catch (mysqli_sql_exception $exception) {
+        error_log('Akhbar sign-in failed: ' . $exception->getMessage());
+        $_SESSION['signin-error'] = 'Sign-in is temporarily unavailable.';
     }
 }
 
-//if any problem occured redirect back to dignin page with login data
-if(isset($_SESSION['signin-error'])){
-    $_SESSION['signin-data'] = $_POST;
-    header('location: ' . ROOT_URL . 'signin.php');
-    die();
-}
-
-
-} else{
-    header('location: ' . ROOT_URL . 'signin.php');
-    die();
-}
+$_SESSION['signin-data'] = ['username_email' => $usernameEmail];
+header('Location: ' . ROOT_URL . 'signin.php');
+exit();
