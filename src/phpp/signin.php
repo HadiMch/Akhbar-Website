@@ -25,7 +25,7 @@ unset($_SESSION['signin-data']);
         <div class="alert-message error"><p><?= $_SESSION['signin-error']; unset($_SESSION['signin-error']); ?> </p></div>
         <?php endif  ?>  
         <form action="signin-logic.php" method="post">
-            <input type="text" name="username_email" value="<?= $username_email ?>" placeholder="Username or Email">
+            <input type="text" name="username_email" value="<?= htmlspecialchars((string) ($username_email ?? ''), ENT_QUOTES, 'UTF-8') ?>" placeholder="Username or Email">
             <input type="password" name="password" value=""  placeholder="Enter Password">
             <button type="submit" name="submit" class="btn">Sign In</button>
             <small>Don't have an account? <a href="signup.php">Sign Up</a></small>
