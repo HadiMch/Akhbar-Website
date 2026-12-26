@@ -6,6 +6,7 @@ $escape = static function ($value): string {
 };
 
 $search = trim((string) ($_GET['search'] ?? ''));
+$searchPattern = '%' . $search . '%';
 if ($search === '') {
     header('Location: ' . ROOT_URL . 'blog.php');
     exit();
@@ -18,10 +19,10 @@ $stmt = $connection->prepare(
      FROM posts
      LEFT JOIN categories ON categories.categories_id = posts.category_id
      LEFT JOIN users ON users.users_id = posts.author_id
-     WHERE posts.posts_title LIKE CONCAT("%", ?, "%")
+     WHERE posts.posts_title LIKE ?
      ORDER BY posts.posts_datetime DESC'
 );
-$stmt->bind_param('s', $search);
+$stmt->bind_param('s', $searchPattern);
 $stmt->execute();
 $posts = $stmt->get_result();
 ?>
